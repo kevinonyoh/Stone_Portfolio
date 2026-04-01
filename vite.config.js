@@ -13,6 +13,23 @@ export default defineConfig({
       brotliSize: true,
     }),
   ],
+  server: {
+    allowedHosts: [
+      "stoneshq.com",
+      "www.stoneshq.com",
+      "localhost"
+    ],
+    host: true, // Allows external access
+    port: 4173
+  },
+  preview: {
+    allowedHosts: [
+      "stoneshq.com",
+      "www.stoneshq.com"
+    ],
+    host: true,
+    port: 4173
+  },
   build: {
     chunkSizeWarningLimit: 2000,
     rollupOptions: {
