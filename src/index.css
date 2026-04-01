@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  overflow-x: hidden;
+}
+
+.darkveil-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.containerWidth {
+  max-width: var(--containerWidth);
+}
+.marquee {
+  max-width: calc(var(--containerWidth));
+  --speed: 25s;
+  --single-slide-speed: calc(var(--speed) / var(--numItems));
+  --item-gap: 20px;
+  --item-width: 200px;
+  overflow: hidden;
+  --item-width-plus-gap: calc(var(--item-width) + var(--item-gap));
+  --track-width: calc(var(--item-width-plus-gap) * (var(--numItems) - 1));
+}
+.marquee2 {
+  max-width: calc(var(--containerWidth));
+  --speed: 25s;
+  --single-slide-speed: calc(var(--speed) / var(--numItems));
+  --item-gap: 10px;
+  --item-width: 200px;
+  overflow: clipped;
+  --item-width-plus-gap: calc(var(--item-width) + var(--item-gap));
+  --track-width: calc(var(--item-width-plus-gap) * (var(--numItems) - 1));
+}
+.marquee-track {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: var(--track-width) [track] 0px [resting];
+  width: max-content;
+  overflow: hidden;
+}
+.fadeout {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5rem,
+    black calc(100% - 5rem),
+    transparent
+  );
+}
+
+.marquee-item {
+  grid-area: resting;
+  width: var(--item-width);
+  aspect-ratio: 1/1/2;
+  animation: marquee-anim var(--speed) linear infinite;
+  animation-delay: calc(var(--single-slide-speed) * var(--itemPosition) * -1);
+}
+/* .hero-image {
+  clip-path: polygon(45% 0, 100% 0, 100% 100%, 45% 100%);
+} */
+
+@keyframes marquee-anim {
+  to {
+    transform: translate(calc(-100cqw - 100%));
+  }
+}
+
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  pointer-events: none;
+  z-index: 101;
+}
+.block {
+  flex: 1;
+  height: 100%;
+  background-color: #222;
+  transform: scale(0);
+  transform-origin: left;
+}
+.logo-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #222;
+  pointer-events: none;
+  z-index: 102;
+  opacity: 0;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.block2 {
+  flex: 1;
+  height: 100%;
+  background-color: #222;
+  transform: scale(0);
+}
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.carousel-track {
+  display: flex;
+}
+
+.carousel-item {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-radius: calc(var(--outer-r) - var(--p-distance));
+  overflow: hidden;
+  cursor: grab;
+  padding-bottom: 20px;
+}
+
+.carousel-item:active {
+  cursor: grabbing;
+}
+
+.carousel-container.round {
+}
+
+.carousel-item.round {
+  background-color: #0d0716;
+  position: relative;
+  bottom: 0.1em;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.carousel-item-header.round {
+  padding: 0;
+  margin: 0;
+}
+
+.carousel-indicators-container.round {
+  position: absolute;
+  z-index: 2;
+  bottom: 3em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.carousel-indicator.active {
+  background-color: #333333;
+}
+
+.carousel-indicator.inactive {
+  background-color: rgba(51, 51, 51, 0.4);
+}
+
+.carousel-item-header {
+  margin-bottom: 16px;
+}
+
+.carousel-icon-container {
+  display: flex;
+  height: 28px;
+  width: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+.carousel-icon {
+  height: 16px;
+  width: 16px;
+  color: #060010;
+}
+
+.carousel-item-content {
+  padding: 20px;
+  padding-bottom: 20px;
+}
+
+.carousel-item-title {
+  margin-bottom: 4px;
+  font-weight: 900;
+  font-size: 18px;
+  color: #060010;
+}
+
+.carousel-item-description {
+  font-size: 14px;
+  color: #060010;
+}
+
+.carousel-indicators-container {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.carousel-indicators {
+  margin-top: 16px;
+  display: flex;
+  width: 130px;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+
+.carousel-indicator {
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.carousel-indicator.active {
+  background-color: #232536;
+}
+
+.carousel-indicator.inactive {
+  background-color: #cecfd7;
+}
+
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-color: rgba(255, 255, 255, 0.05);
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-color),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card-spotlight:hover::before,
+.card-spotlight:focus-within::before {
+  opacity: 0.6;
+}
+
+.team-image {
+  border-radius: 0px !important;
+}

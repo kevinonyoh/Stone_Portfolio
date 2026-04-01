@@ -1,0 +1,40 @@
+export const uiuxWorks = [
+  {
+    id: 1,
+    name: "Visarocraft",
+    mainImage: "/assets/Images/visarocraft.png",
+    subImages: [
+      "/assets/Images/visarocraft.png",
+      "/assets/Images/visarocraft2.png",
+      "/assets/Images/visarocraft3.png",
+      "/assets/Images/visarocraft4.png",
+      "/assets/Images/visarocraft5.png",
+    ],
+    fullPreview: "/assets/Images/visarocraft.png",
+    about: "Imigration",
+  },
+  {
+    id: 2,
+    name: "Shining Grade Tutorial (SGT)",
+    mainImage: "/assets/Images/sgt.png",
+    subImages: ["/assets/Images/sgt.png", "/assets/Images/sgt2.png", "/assets/Images/sgt3.png"],
+    fullPreview: "/assets/Images/sgt.png",
+    about: "Education",
+  },
+  {
+    id: 3,
+    name: "Paylab",
+    mainImage: "/assets/Images/paylab.png",
+    subImages: ["/assets/Images/paylab.png", "/assets/Images/paylabIII.png"],
+    fullPreview: "/assets/Images/thirdBrand.png",
+    about: "Banking",
+  },
+  {
+    id: 3,
+    name: "CoopRide",
+    mainImage: "/assets/Images/coopride.png",
+    subImages: ["/assets/Images/coopride.png", "/assets/Images/coopride2.png", "/assets/Images/coopride3.png", "/assets/Images/coopride4.png"],
+    fullPreview: "/assets/Images/coopride.png",
+    about: "Logistics",
+  },
+];

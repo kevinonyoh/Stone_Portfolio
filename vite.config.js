@@ -1,0 +1,29 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { visualizer } from "rollup-plugin-visualizer";
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    visualizer({
+      open: true, // automatically opens after build
+      filename: "bundle-report.html", // report file location
+      gzipSize: true,
+      brotliSize: true,
+    }),
+  ],
+  build: {
+    chunkSizeWarningLimit: 2000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          gsap: ["gsap", "gsap/ScrollTrigger", "gsap/SplitText"],
+          framer: ["framer-motion"],
+          mui: ["@mui/material"],
+          ogl: ["ogl"],
+        },
+      },
+    },
+  },
+});
